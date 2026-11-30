@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GOAL BAND | Metas, salud y una pulsera que se ilumina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--white:#FFFFFF;--cream:#FFF6E5;--ink:#2B1600;--ink-2:#5A3A14;--ink-3:#3D2208;--orange:#F97316;--orange-ink:#B33A00;--yellow:#FFC933;--yellow-soft:#FFE9A8;--line:#F0D9B5;--ok:#1F6B3A;--err:#A31616;--gray:#A6A6A6;--gold:#E5AD27;--f-display:'Space Grotesk',system-ui,sans-serif;--f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--white);z-index:30}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:var(--orange-ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dark :focus-visible{outline-color:var(--yellow)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font:700 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--orange-ink)}
+.dark .eyebrow{color:var(--yellow)}
+.chip{display:inline-block;font:700 12px/1 var(--f-body);padding:6px 10px;border-radius:999px;background:var(--yellow);color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--ink);font:700 16px/1 var(--f-body);text-decoration:none;cursor:pointer;background:var(--white);color:var(--ink);transition:background .15s,transform .15s}
+.btn:hover{background:var(--yellow-soft)}.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--orange)}.btn-primary:hover{background:var(--yellow)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:15px}
+.linkbtn{background:none;border:0;padding:10px 4px;font:600 15px/1 var(--f-body);color:var(--orange-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+/* Cabecera */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--white);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 20px/1 var(--f-display);letter-spacing:.05em}
+.mark{width:34px;height:34px;border-radius:10px;background:var(--orange);border:2px solid var(--ink);display:grid;place-items:center;font:700 18px/1 var(--f-display)}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav.main a.link{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:16px}
+nav.main a.link:hover{background:var(--cream)}nav.main a.link[aria-current="true"]{background:var(--yellow)}
+.menu-btn{display:none;min-width:48px;min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
+@media(max-width:960px){.menu-btn{display:inline-flex}nav.main{position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:2px solid var(--line);display:none;padding:8px 16px 16px}nav.main.open{display:block}nav.main ul{flex-direction:column;align-items:stretch}nav.main a.link{padding:14px;text-align:center}}
+/* Hero */
+.hero{background:linear-gradient(180deg,var(--cream),var(--white) 94%);padding-block:56px 64px;text-align:center}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.8rem);margin:16px auto 18px;max-width:17em}
+.hero .lead{font-size:1.2rem;color:var(--ink-2);max-width:36em;margin-inline:auto}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:center}
+.note{font-size:14px;color:var(--ink-2);margin:20px auto 0;max-width:42em}
+.band-stage{display:flex;flex-direction:column;align-items:center;margin-top:44px}
+.band{--band:var(--gray);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 22px 22px rgba(43,22,0,.22));transition:filter .5s}
+.band.gold{--band:var(--gold);filter:drop-shadow(0 0 26px rgba(229,173,39,.65)) drop-shadow(0 22px 22px rgba(43,22,0,.2))}
+.strap{width:92px;height:80px;background:var(--band);border:3px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;transition:background .5s}
+.strap.low{border:3px solid var(--ink);border-top:0;border-radius:0 0 22px 22px}
+.face{width:236px;height:236px;background:var(--ink);border:3px solid var(--ink);outline:7px solid var(--band);border-radius:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--white);text-align:center;margin:-1px 0;transition:outline-color .5s}
+.face svg{width:30px;height:30px;color:var(--band);transition:color .5s}
+.face .tl{font:700 12px/1 var(--f-body);letter-spacing:.16em;color:var(--yellow-soft)}
+.face .st{font:700 1.6rem/1.1 var(--f-display);color:var(--white)}
+.face .pc{font-size:15px;color:var(--yellow-soft)}
+.face .hr{margin-top:6px;padding:5px 12px;border-radius:999px;background:var(--ink-3);border:1px solid #6B4318;font:700 14px/1 var(--f-body);color:var(--yellow);font-variant-numeric:tabular-nums}
+.band-status{margin-top:30px;text-align:center;max-width:30em}
+.band-status strong{display:block;font:700 1.35rem/1.2 var(--f-display)}
+.band-status span{display:block;color:var(--ink-2);margin-top:4px}
+.pill{display:inline-block;margin-top:14px;padding:8px 16px;border-radius:999px;background:#E9E4DA;color:var(--ink);border:2px solid var(--ink);font:700 13px/1 var(--f-body);letter-spacing:.08em}
+.pill.gold{background:var(--yellow)}
+/* Secciones */
+section{padding-block:80px}
+.sec-head{max-width:40em;margin:0 auto 40px;text-align:center}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-block:12px}
+.sec-head p{color:var(--ink-2);font-size:1.1rem}
+.dark .sec-head p{color:var(--yellow-soft)}
+@media(max-width:700px){section{padding-block:56px}}
+.panel{border:2px solid var(--ink);border-radius:20px;background:var(--white);padding:24px;min-width:0}
+.panel.soft{background:var(--cream);border-color:var(--line)}
+.panel h3{font-size:1.3rem;margin-bottom:16px;text-align:center}
+.grid2{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+@media(max-width:980px){.grid2,.cols{grid-template-columns:1fr}}
+.center{text-align:center}
+/* Anillo y estadísticas */
+.ring-box{position:relative;display:grid;place-items:center}
+.ring-box svg{width:100%;max-width:190px;height:auto}
+.ring-box .c{position:absolute;text-align:center}
+.pct{font:700 2.2rem/1 var(--f-display)}.sub{font-size:13px;color:var(--ink-2)}
+.ring-prog{transition:stroke-dashoffset .5s ease}
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.stat-row.three{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:700 1.6rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--ink-2)}
+.week{display:flex;justify-content:space-between;gap:6px;margin-top:20px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink-2)}
+.dot{width:30px;height:30px;border-radius:50%;border:2px dashed var(--orange-ink)}
+.dot.on{background:var(--yellow);border:2px solid var(--ink)}
+.banner{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--yellow);font-weight:600;border:2px solid var(--ink);text-align:center}
+/* Metas */
+.goals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.goal{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:6px 8px 6px 14px;background:var(--white)}
+.goal.done{background:var(--cream)}
+.goal label{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:48px;cursor:pointer}
+.goal input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);background:var(--white);cursor:pointer;display:grid;place-items:center;margin:0}
+.goal input[type=checkbox]:checked{background:var(--orange)}
+.goal input[type=checkbox]:checked::after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.goal .t{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.goal.done .t{text-decoration:line-through;color:var(--ink-2)}
+.goal .p{flex:none;font-size:14px;font-weight:700;color:var(--orange-ink)}
+.goal .k{flex:none;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;border:2px solid var(--ink);background:var(--white);white-space:nowrap}.goal .k.m{background:var(--yellow)}.goal .rm{flex:none;width:44px;height:44px;border:0;background:transparent;border-radius:10px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center}
+.goal .rm:hover{background:var(--yellow-soft);color:var(--ink)}
+.add{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:flex-end}
+.add .field{flex:1 1 200px;min-width:0}
+input[type=text],textarea,select{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--white);color:var(--ink);font:500 16px/1.4 var(--f-body)}
+textarea{min-height:130px;resize:vertical}
+label.lbl{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.msg{min-height:1.6em;margin-top:12px;font-weight:600;font-size:15px}.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.tools{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--ink-2)}
+/* Monitor */
+.bpm-row{display:flex;align-items:center;justify-content:center;gap:16px}
+.heart{width:56px;height:56px;flex:none;animation:beat var(--beat,.85s) ease-in-out infinite}.heart.paused{animation:none}
+@keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.16)}36%{transform:scale(1)}}
+.bpm{font:700 4.4rem/1 var(--f-display);font-variant-numeric:tabular-nums}.bpm-unit{font-weight:600;color:var(--ink-2)}
+.status{display:table;margin:14px auto 0;padding:8px 14px;border-radius:999px;font-weight:700;font-size:15px;background:var(--ok);color:var(--white)}
+.status.hi,.status.lo{background:var(--err)}.status.wait{background:var(--yellow);color:var(--ink)}
+.solo .band-stage .band{opacity:.25;filter:grayscale(1)}.solo #salud,.solo #linkSalud{display:none}.age{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-weight:700}.age input{width:90px;min-height:44px;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;font:600 16px var(--f-body)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;border:0;padding:0;min-width:0;justify-content:center}
+.acts legend{font-weight:700;font-size:15px;margin:0 auto 8px;padding:0;float:left;width:100%;text-align:center}
+.act{position:relative}.act input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.act span{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:2px solid var(--ink);border-radius:12px;font-weight:700;background:var(--white)}
+.act input:checked+span{background:var(--yellow)}.act input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.chart-wrap{overflow-x:auto}.chart{display:block;width:100%;min-width:420px;height:auto}
+.chart text{font:600 12px var(--f-body);fill:var(--ink-2)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px;font-size:14px;color:var(--ink-2);justify-content:center}
+.legend i{display:inline-block;width:22px;border-top:3px solid var(--orange-ink);vertical-align:middle;margin-right:6px}
+.legend i.mx{border-top:3px dashed var(--err)}.legend i.mn{border-top:3px dashed var(--ink-2)}
+.limits{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.limits label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:6px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--orange-ink);cursor:pointer}
+.switch{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;min-height:48px;font-weight:700;cursor:pointer}
+.switch input{width:26px;height:26px;accent-color:var(--orange-ink);margin:0}
+@media(max-width:520px){.limits{grid-template-columns:1fr}.bpm{font-size:3.6rem}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.head-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.head-line h3{margin:0;text-align:left}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto}
+.list li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.list li.alert{border-color:var(--err)}.list li.empty{border-style:dashed;color:var(--ink-2);justify-content:center;text-align:center}
+.list .t{font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}.list .v{font-weight:700}
+/* Funciones */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feat{border:2px solid var(--line);border-radius:18px;padding:26px 18px;text-align:center;background:var(--white)}
+.feat.cream{background:var(--cream)}
+.ico{width:52px;height:52px;margin:0 auto 14px;border-radius:14px;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;font:700 22px/1 var(--f-display)}
+.feat h3{font-size:1.15rem;margin-bottom:8px}.feat p{color:var(--ink-2);font-size:16px}.feat .chip{margin-top:12px}
+@media(max-width:1000px){.features{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.features{grid-template-columns:1fr}}
+/* Banda oscura */
+.dark{background:var(--ink);color:var(--white)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;justify-content:center}
+.tab{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--yellow);background:transparent;color:var(--cream);font:700 16px/1 var(--f-body);cursor:pointer}
+.tab:hover{background:var(--ink-3)}.tab[aria-selected="true"]{background:var(--yellow);color:var(--ink)}
+.tabpanel{background:var(--ink-3);border:2px solid #6B4318;border-radius:20px;padding:28px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;text-align:center}
+.tabpanel h3{font-size:1.6rem;margin-bottom:12px;color:var(--white)}.tabpanel p{color:var(--yellow-soft);font-size:1.08rem}.tabpanel .chip{margin-top:16px}
+.steps-art{display:grid;place-items:center;background:var(--ink);border-radius:16px;min-height:170px;border:2px solid #6B4318;padding:20px}
+.steps-art b{font:700 3rem/1 var(--f-display);color:var(--yellow);display:block}.steps-art span{color:var(--yellow-soft);font-size:15px}
+@media(max-width:760px){.tabpanel{grid-template-columns:1fr;padding:22px}}
+/* FAQ y opinión */
+.faq{max-width:820px;margin:0 auto}
+.q{border-top:2px solid var(--line)}.q:last-child{border-bottom:2px solid var(--line)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;min-height:64px;padding:12px 4px;background:none;border:0;font:700 1.1rem/1.35 var(--f-display);color:var(--ink);cursor:pointer}
+.pm{flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);border:2px solid var(--ink);display:grid;place-items:center;transition:transform .2s}
+.q button[aria-expanded="true"] .pm{transform:rotate(45deg);background:var(--orange)}
+.q .a{padding:0 4px 20px;color:var(--ink-2);max-width:42em}
+.opinion{background:var(--cream)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-grid .full{grid-column:1/-1}
+.count{font-size:13px;color:var(--ink-2);text-align:right;margin-top:4px}
+.mine{margin:24px 0 0;list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.mine li{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:12px 16px;overflow-wrap:anywhere}
+.mine li small{display:block;font-weight:700;color:var(--orange-ink)}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--yellow-soft);padding-block:40px;text-align:center}
+footer b{font-family:var(--f-display);color:var(--white);letter-spacing:.05em}footer a{color:var(--yellow)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.heart{animation:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio" aria-label="GOAL BAND, inicio"><span class="mark" aria-hidden="true">G</span>GOAL BAND</a>
+<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav class="main" id="mainNav" aria-label="Principal"><ul>
+<li><a class="link" href="#metas">Metas</a></li><li id="linkSalud"><a class="link" href="#salud">Salud</a></li><li><a class="link" href="#funciones">Funciones</a></li><li><a class="link" href="#como">Cómo funciona</a></li><li><a class="link" href="#preguntas">Preguntas</a></li>
+<li><a class="btn btn-primary btn-sm" href="#opinion">Dar mi opinión</a></li></ul></nav>
+</div></header>
+
+<main id="inicio">
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Metas y salud en una pulsera</span>
+<h1>Cumple todas tus metas y tu pulsera pasa de gris a dorado</h1>
+<p class="lead">GOAL BAND une la app XENTRA, donde organizas tus objetivos, con GOAL BAND HEALTH, que sigue tu frecuencia cardíaca. Tu esfuerzo del día se ve en tu muñeca.</p>
+<div class="cta-row"><a class="btn btn-primary" href="#metas">Probar la demo</a><button class="btn" type="button" id="completeAll">Completar todas las metas</button></div>
+<div class="band-stage">
+<div class="band" id="band" role="img" aria-label="Pulsera GOAL BAND en la pantalla">
+<div class="strap"></div>
+<div class="face">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 14.8 8l6.1.9-4.45 4.34 1.05 6.12L12 16.5l-5.5 2.86 1.05-6.12L3.1 8.9 9.2 8z"/></svg>
+<span class="tl">GOAL BAND</span><span class="st" id="faceText">EN PROGRESO</span><span class="pc" id="facePct">0% completado</span>
+<span class="hr">♥ <span id="bpmHero">72</span> lpm</span>
+</div>
+<div class="strap low"></div>
+</div>
+<div class="band-status"><strong id="bandTitle">Tu pulsera está en modo progreso</strong><span id="bandDesc">Completa tus metas para activar el color dorado.</span><div class="pill" id="bandPill">ESTADO: GRIS</div></div>
+</div>
+<p class="note">Prototipo del MVP. El cambio de color, los sensores y las mediciones son simulaciones en pantalla; no hay conexión con una pulsera física, y GOAL BAND no diagnostica ni reemplaza a un profesional de salud.</p>
+</div></div>
+
+<section id="metas"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Metas con XENTRA</span><h2>Marca tus metas y mira cómo se ilumina tu pulsera</h2><p>Cada meta suma puntos y mueve el avance del día. Al completar todas, la pulsera se vuelve dorada y tu constancia semanal sube.</p></div>
+<div class="grid2">
+<div class="panel soft">
+<div class="ring-box"><svg viewBox="0 0 120 120" role="img" aria-label="Progreso del día"><circle cx="60" cy="60" r="52" fill="none" stroke="#FFE9A8" stroke-width="12"/><circle class="ring-prog" id="ring" cx="60" cy="60" r="52" fill="none" stroke="#F97316" stroke-width="12" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+<div class="c"><div class="pct" id="mainPct">0%</div><div class="sub" id="mainSub">0 de 0 metas</div></div></div>
+<div class="stat-row three"><div class="stat"><b id="mainPts">0</b><span>puntos de hoy</span></div><div class="stat"><b id="mainStreak">6 de 7</b><span>constancia semanal</span></div><div class="stat"><b id="mainGrace">1</b><span>día de gracia</span></div></div>
+<div class="center" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn btn-sm" type="button" id="missBtn">Simular un día fallado</button><button class="btn btn-sm" type="button" id="sensBtn">Simular lectura de sensores</button></div><label class="switch" for="soloOn"><input type="checkbox" id="soloOn">Modo «solo app» (sin pulsera)</label>
+<p class="sub center" style="margin-top:8px">Constancia semanal: un día de gracia por semana. Si lo agotas y fallas otro día, la constancia baja un día, pero no vuelve a cero.</p>
+<div class="week" id="week" aria-label="Días de la semana"></div>
+<div class="banner" id="banner" hidden>¡Día completo!</div>
+</div>
+<div class="panel">
+<h3>Mis metas de hoy</h3>
+<ul class="goals" id="goals"></ul>
+<form class="add" id="addForm" novalidate>
+<div class="field"><label class="lbl" for="newGoal">Nueva meta</label><input type="text" id="newGoal" maxlength="40" placeholder="Ej.: Dormir 8 horas" autocomplete="off"></div>
+<div><label class="lbl" for="newPts">Puntos</label><select id="newPts"><option value="10">10 pts</option><option value="15">15 pts</option><option value="20">20 pts</option></select></div>
+<div><label class="lbl" for="newKind">Tipo</label><select id="newKind"><option value="m">Manual</option><option value="a">Automática (simulada)</option></select></div>
+<button class="btn btn-primary" type="submit">Agregar</button>
+</form>
+<p class="msg" id="demoMsg" role="status" aria-live="polite"></p>
+<p style="font-size:14px;color:var(--ink-2);margin:0 0 12px">Automática: pasos, minutos de actividad y sueño; la pulsera los mediría con sensores (en la demo se simulan con el botón «Simular lectura de sensores»). Manual: estudiar, leer o beber agua; las marcas tú y la pulsera no puede verificarlas. En modo «solo app» no hay sensores y todas son manuales.</p>
+<div class="tools"><span>Datos de ejemplo guardados solo en tu navegador.</span><button class="linkbtn" type="button" id="resetBtn">Reiniciar demo</button></div>
+</div>
+</div></div></section>
+
+<section id="salud" style="background:var(--cream)"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Salud con HEALTH</span><h2>Cambia de actividad y mira cómo reacciona tu frecuencia</h2><p>Elige una actividad e indica tu edad: el rango se sugiere solo, y el aviso salta únicamente tras 5 lecturas seguidas fuera de rango. La cifra también aparece en tu pulsera.</p></div>
+<div class="grid2" style="grid-template-columns:.8fr 1.2fr">
+<div class="panel">
+<div class="center"><span class="chip">Simulación</span></div>
+<div class="bpm-row" style="margin-top:14px"><svg class="heart" id="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.4 1 4.7 2.8 1.3-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.7-9 11.7z" fill="#F97316" stroke="#2B1600" stroke-width="1.6" stroke-linejoin="round"/></svg><div><span class="bpm" id="bpmMain">72</span> <span class="bpm-unit">lpm</span></div></div>
+<div class="status" id="status">Dentro de tu rango</div>
+<fieldset class="acts" id="acts"><legend>Actividad simulada</legend>
+<label class="act"><input type="radio" name="act" value="rest" checked><span>Reposo</span></label>
+<label class="act"><input type="radio" name="act" value="walk"><span>Caminar</span></label>
+<label class="act"><input type="radio" name="act" value="run"><span>Correr</span></label></fieldset>
+<div class="center" style="margin-top:20px"><button class="btn" type="button" id="runBtn" aria-pressed="false">Pausar</button></div>
+<div class="age"><label for="ageIn">Tu edad</label><input type="number" id="ageIn" min="14" max="80" value="20"></div><label class="switch" for="autoOn"><input type="checkbox" id="autoOn" checked>Usar rango sugerido automáticamente</label><div class="center" style="margin-top:8px"><p class="sub" id="sugText"></p><button class="btn btn-sm" type="button" id="sugBtn" style="margin-top:8px">Aplicar rango sugerido</button></div>
+<div class="stat-row three"><div class="stat"><b id="stMin">--</b><span>mínima</span></div><div class="stat"><b id="stAvg">--</b><span>promedio</span></div><div class="stat"><b id="stMax">--</b><span>máxima</span></div></div>
+</div>
+<div class="panel">
+<h3>Seguimiento en tiempo real</h3>
+<div class="chart-wrap"><svg class="chart" id="chart" viewBox="0 0 640 240" role="img" aria-label="Gráfico de las últimas mediciones de frecuencia cardíaca"></svg></div>
+<div class="legend" aria-hidden="true"><span><i></i>Frecuencia</span><span><i class="mx"></i>Límite superior</span><span><i class="mn"></i>Límite inferior</span></div>
+<div class="limits">
+<div><label for="maxR">Límite superior <output id="maxO">140 lpm</output></label><input type="range" id="maxR" min="90" max="190" step="5" value="140"></div>
+<div><label for="minR">Límite inferior <output id="minO">50 lpm</output></label><input type="range" id="minR" min="35" max="80" step="5" value="50"></div>
+</div>
+<label class="switch" for="alertsOn"><input type="checkbox" id="alertsOn" checked>Avisos activados</label>
+<p class="msg center" id="monMsg" role="status" aria-live="polite"></p>
+</div>
+</div>
+<div class="cols">
+<div class="panel"><div class="head-line"><h3>Alertas</h3><button class="linkbtn" type="button" id="clrAlerts">Borrar alertas</button></div><ul class="list" id="alerts" aria-label="Alertas generadas"></ul></div>
+<div class="panel"><div class="head-line"><h3>Historial</h3><button class="linkbtn" type="button" id="clrHist">Borrar historial</button></div><ul class="list" id="hist" aria-label="Historial de registros"></ul></div>
+</div>
+</div></section>
+
+<section id="funciones"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Funciones</span><h2>Una pulsera, una app y un solo objetivo: que no abandones</h2><p>Cuatro ideas de XENTRA y cuatro de HEALTH que trabajan juntas dentro de GOAL BAND.</p></div>
+<div class="features">
+<div class="feat"><div class="ico" aria-hidden="true">✓</div><h3>Registro de metas</h3><p>Escribe tus objetivos y revisa cuáles cumpliste hoy.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">★</div><h3>Puntos y recompensas</h3><p>Cada meta cumplida suma puntos que ves crecer.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">↻</div><h3>Constancia semanal</h3><p>Un día de gracia por semana: un día fallado no borra tu progreso.</p></div>
+<div class="feat"><div class="ico" aria-hidden="true">⚑</div><h3>Retos</h3><p>Desafíos para hacer el cumplimiento más dinámico.</p><span class="chip">Propuesto</span></div>
+<div class="feat cream"><div class="ico" aria-hidden="true">♥</div><h3>Frecuencia cardíaca</h3><p>Sensores en la pulsera buscan registrar tus latidos durante el día.</p><span class="chip">Propuesto</span></div>
+<div class="feat cream"><div class="ico" aria-hidden="true">▤</div><h3>Panel digital</h3><p>Consulta tus mediciones casi en tiempo real.</p><span class="chip">Propuesto</span></div>
+<div class="feat cream"><div class="ico" aria-hidden="true">!</div><h3>Alertas con rangos sugeridos</h3><p>Rangos según tu edad y actividad, y aviso solo tras 5 lecturas seguidas fuera de rango.</p><span class="chip">Propuesto</span></div>
+<div class="feat cream"><div class="ico" aria-hidden="true">◔</div><h3>Historial</h3><p>Revisa cómo cambia tu frecuencia con el tiempo.</p><span class="chip">Propuesto</span></div>
+</div></div></section>
+
+<section id="como" class="dark"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Cómo funciona</span><h2>La app, la salud y la pulsera son un solo producto</h2><p>XENTRA y HEALTH no se venden por separado: son las dos partes de GOAL BAND.</p></div>
+<div class="tabs" role="tablist" aria-label="Cómo funciona">
+<button class="tab" role="tab" id="tab-0" aria-controls="panel" aria-selected="true" tabindex="0">Registras</button>
+<button class="tab" role="tab" id="tab-1" aria-controls="panel" aria-selected="false" tabindex="-1">Sumas</button>
+<button class="tab" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" tabindex="-1">Mides</button>
+<button class="tab" role="tab" id="tab-3" aria-controls="panel" aria-selected="false" tabindex="-1">Se ilumina</button>
+</div>
+<div class="tabpanel" id="panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+<div><h3 id="panelTitle"></h3><p id="panelText"></p><span class="chip" id="panelChip" hidden>Propuesto</span></div>
+<div class="steps-art"><div><b id="panelBig"></b><span id="panelSmall"></span></div></div>
+</div></div></section>
+
+<section id="preguntas"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que probablemente te estás preguntando</h2></div>
+<div class="faq" id="faq"></div>
+</div></section>
+
+<section id="opinion" class="opinion"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Tu opinión</span><h2>¿Usarías una pulsera con estas características?</h2><p>Cuéntanos qué cambiarías o qué función agregarías. Tus críticas nos ayudan a mejorar GOAL BAND.</p></div>
+<div class="panel" style="max-width:820px;margin:0 auto">
+<form id="opForm" novalidate>
+<div class="form-grid">
+<div><label class="lbl" for="opName">Tu nombre (opcional)</label><input type="text" id="opName" maxlength="40" autocomplete="off"></div>
+<div><label class="lbl" for="opKind">Tipo de comentario</label><select id="opKind"><option>Sí la usaría</option><option>Cambiaría algo</option><option>Quiero una función nueva</option></select></div>
+<div class="full"><label class="lbl" for="opText">Tu comentario</label><textarea id="opText" maxlength="400"></textarea><div class="count" id="opCount">0 / 400</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;justify-content:center"><button class="btn btn-primary" type="submit">Enviar opinión</button></div>
+<p class="msg center" id="opMsg" role="status" aria-live="polite"></p>
+<p class="center" style="font-size:14px;color:var(--ink-2)">Tu comentario se muestra aquí abajo y no se envía a ningún servidor.</p>
+</form>
+<ul class="mine" id="mine" aria-label="Comentarios de esta sesión"></ul>
+</div></div></section>
+</main>
+
+<footer><div class="wrap"><b>GOAL BAND</b><br>XENTRA Mobile App + GOAL BAND HEALTH · Prototipo del MVP<br><a href="#inicio">Volver arriba</a></div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function say(el,t,k){el.textContent=t;el.className='msg'+(el.classList.contains('center')?' center':'')+(k?' '+k:'')}
+function clock(){return new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+/* Menú */
+var menuBtn=$('#menuBtn'),nav=$('#mainNav');
+function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Abrir menú')}
+menuBtn.addEventListener('click',function(){var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));menuBtn.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menuBtn.focus()}});
+
+/* Metas + pulsera */
+var CIRC=2*Math.PI*52,KEY='goalband-unificada-v2',BASE=6,BONUS=25,MAX=8,grace=1,solo=false;
+var DEFAULT=[{id:1,t:'Caminar 30 minutos',p:15,d:false,k:'a'},{id:2,t:'Dormir 7 horas',p:15,d:false,k:'a'},{id:3,t:'Estudiar 1 hora',p:20,d:false,k:'m'},{id:4,t:'Beber 2 litros de agua',p:10,d:true,k:'m'}];
+function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(a)&&a.length)return a}catch(e){}return DEFAULT.map(function(g){return Object.assign({},g)})}
+var goals=load(),nextId=goals.reduce(function(m,g){return Math.max(m,g.id)},0)+1,was=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(goals))}catch(e){}}
+function render(){
+  var total=goals.length,done=goals.filter(function(g){return g.d}).length,pct=total?done/total:0,complete=total>0&&done===total;
+  var pts=goals.reduce(function(s,g){return s+(g.d?g.p:0)},0)+(complete?BONUS:0),streak=Math.min(7,BASE+(complete?1:0)),txt=Math.round(pct*100)+'%';
+  $('#ring').setAttribute('stroke-dashoffset',String(CIRC*(1-pct)));
+  $('#mainPct').textContent=txt;$('#mainSub').textContent=done+' de '+total+' metas';
+  $('#mainPts').textContent=pts;$('#mainStreak').textContent=streak+' de 7';$('#mainGrace').textContent=grace;$('#banner').hidden=!complete;$('#banner').textContent=solo?'¡Día completo! Ganaste '+BONUS+' puntos extra y tu constancia semanal es de '+streak+' de 7 días.':'¡Día completo! Tu pulsera brilla en dorado, ganaste '+BONUS+' puntos extra y tu constancia semanal es de '+streak+' de 7 días.';
+  $('#band').classList.toggle('gold',complete&&!solo);document.body.classList.toggle('solo',solo);
+  $('#faceText').textContent=complete?'META CUMPLIDA':'EN PROGRESO';$('#facePct').textContent=txt+' completado';
+  $('#bandTitle').textContent=complete?'¡Meta del día completada!':'Tu pulsera está en modo progreso';
+  $('#bandDesc').textContent=complete?'Tu esfuerzo de hoy se refleja en dorado.':'Completa tus metas para activar el color dorado.';
+  $('#bandPill').textContent=solo?'SIN PULSERA':(complete?'ESTADO: DORADO':'ESTADO: GRIS');$('#bandPill').classList.toggle('gold',complete&&!solo);if(solo){$('#bandTitle').textContent=complete?'Día completo (solo app)':'Modo solo app';$('#bandDesc').textContent='Sin pulsera, tu avance se ve solo en la pantalla del celular.'}
+  var week=$('#week');week.textContent='';
+  ['L','M','M','J','V','S','D'].forEach(function(d,i){var c=document.createElement('div');c.className='day';var o=document.createElement('div');o.className='dot'+(i<BASE||(i===6&&complete)?' on':'');var l=document.createElement('span');l.textContent=d;c.appendChild(o);c.appendChild(l);week.appendChild(c)});
+  var ul=$('#goals');ul.textContent='';
+  goals.forEach(function(g){
+    var li=document.createElement('li');li.className='goal'+(g.d?' done':'');
+    var lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=g.d;cb.id='goal-'+g.id;
+    cb.addEventListener('change',function(){toggle(g.id,cb.checked)});
+    var t=document.createElement('span');t.className='t';t.textContent=g.t;
+    var p=document.createElement('span');p.className='p';p.textContent='+'+g.p+' pts';
+    var k=document.createElement('span');k.className='k'+(g.k==='a'&&!solo?'':' m');var auto=g.k==='a'&&!solo;k.textContent=g.k==='m'?'Manual':(solo?'Manual (sin pulsera)':'Automática (simulada)');cb.disabled=auto;lb.appendChild(cb);lb.appendChild(t);lb.appendChild(k);lb.appendChild(p);
+    var rm=document.createElement('button');rm.type='button';rm.className='rm';rm.setAttribute('aria-label','Quitar meta: '+g.t);
+    rm.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    rm.addEventListener('click',function(){goals=goals.filter(function(x){return x.id!==g.id});save();was=render();say($('#demoMsg'),'Meta quitada.','');$('#newGoal').focus()});
+    li.appendChild(lb);li.appendChild(rm);ul.appendChild(li);
+  });
+  return complete;
+}
+function toggle(id,v){
+  var g=goals.filter(function(x){return x.id===id})[0];if(!g)return;g.d=v;save();
+  var c=render(),m=$('#demoMsg');
+  if(c&&!was)say(m,'¡Completaste todas tus metas! Tu pulsera ahora es dorada y tu racha llega a '+(BASE+1)+' días.','ok');
+  else if(v)say(m,'Meta cumplida: +'+g.p+' puntos.','ok');
+  else say(m,'Meta desmarcada. La pulsera refleja tu avance actual.','');
+  was=c;var a=$('#goal-'+id);if(a)a.focus();
+}
+$('#addForm').addEventListener('submit',function(e){
+  e.preventDefault();var inp=$('#newGoal'),v=inp.value.trim(),m=$('#demoMsg');
+  if(!v){say(m,'Escribe el nombre de la meta antes de agregarla.','err');inp.focus();return}
+  if(goals.length>=MAX){say(m,'Llegaste al máximo de '+MAX+' metas en la demo. Quita alguna para agregar otra.','err');return}
+  if(goals.some(function(g){return g.t.toLowerCase()===v.toLowerCase()})){say(m,'Ya tienes una meta con ese nombre.','err');inp.focus();return}
+  goals.push({id:nextId++,t:v,p:parseInt($('#newPts').value,10)||10,d:false,k:$('#newKind').value});save();inp.value='';was=render();say(m,'Meta agregada: '+v+'.','ok');
+});
+$('#resetBtn').addEventListener('click',function(){BASE=6;grace=1;goals=DEFAULT.map(function(g){return Object.assign({},g)});nextId=5;save();was=render();say($('#demoMsg'),'Demo reiniciada. La pulsera volvió al estado gris.','')});
+$('#completeAll').addEventListener('click',function(){goals.forEach(function(g){g.d=true});save();was=render();say($('#demoMsg'),'Simulación: todas las metas fueron completadas.','ok')});
+was=render();
+$('#sensBtn').addEventListener('click',function(){var m=$('#demoMsg');if(solo){say(m,'En modo solo app no hay sensores: marca tus metas a mano.','err');return}goals.forEach(function(g){if(g.k==='a')g.d=true});save();was=render();say(m,'Simulación: los sensores registraron tus metas automáticas.','ok')});
+$('#soloOn').addEventListener('change',function(){solo=this.checked;was=render();say($('#demoMsg'),solo?'Modo solo app: sin pulsera ni sensores; todas las metas son manuales.':'Pulsera activada: las metas automáticas vuelven a depender de los sensores simulados.','')});
+$('#missBtn').addEventListener('click',function(){var m=$('#demoMsg');if(grace>0){grace=0;say(m,'Simulaste un día fallado: usaste tu día de gracia y tu constancia se mantiene en '+BASE+' de 7 días.','ok')}else{BASE=Math.max(0,BASE-1);say(m,'Sin día de gracia: tu constancia baja a '+BASE+' de 7 días, pero no vuelve a cero.','err')}was=render()});
+
+/* Monitor de frecuencia */
+var HK='goalband-health-v2',ACT={rest:{t:70,n:'Reposo'},walk:{t:96,n:'Caminar'},run:{t:152,n:'Correr'}},MAXPTS=40,YMIN=40,YMAX=190,limits={max:100,min:50},age=20,auto=true,outCount=0,outDir='',alerted=false;
+try{var s=JSON.parse(localStorage.getItem(HK)||'null');if(s&&s.max>s.min){limits.max=s.max;limits.min=s.min}}catch(e){}
+var act='rest',running=true,bpm=72,tickN=0,data=[],alerts=[],hist=[],sum=0,cnt=0,mn=999,mx=0,state='ok';
+for(var i0=0;i0<24;i0++)data.push(Math.round(70+Math.random()*4-2));
+function saveLimits(){try{localStorage.setItem(HK,JSON.stringify(limits))}catch(e){}}
+function statusOf(v){return v>limits.max?'hi':(v<limits.min?'lo':'ok')}
+function drawChart(){
+  var W=640,H=240,pl=44,pr=14,pt=14,pb=26,pw=W-pl-pr,ph=H-pt-pb;
+  var yv=function(v){var c=Math.max(YMIN,Math.min(YMAX,v));return pt+ph*(1-(c-YMIN)/(YMAX-YMIN))},step=pw/(MAXPTS-1),o='';
+  [60,100,140,180].forEach(function(g){o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yv(g)+'" y2="'+yv(g)+'" stroke="#F0D9B5"/><text x="'+(pl-8)+'" y="'+(yv(g)+4)+'" text-anchor="end">'+g+'</text>'});
+  o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yv(limits.max)+'" y2="'+yv(limits.max)+'" stroke="#A31616" stroke-width="2" stroke-dasharray="7 5"/>';
+  o+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yv(limits.min)+'" y2="'+yv(limits.min)+'" stroke="#5A3A14" stroke-width="2" stroke-dasharray="7 5"/>';
+  var pts=data.map(function(v,i){return [pl+pw-(data.length-1-i)*step,yv(v)]}),line=pts.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');
+  o+='<polygon points="'+pts[0][0].toFixed(1)+','+(pt+ph)+' '+line+' '+pts[pts.length-1][0].toFixed(1)+','+(pt+ph)+'" fill="#FFE9A8" fill-opacity=".7"/>';
+  o+='<polyline points="'+line+'" fill="none" stroke="#B33A00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+  var l=pts[pts.length-1];o+='<circle cx="'+l[0].toFixed(1)+'" cy="'+l[1].toFixed(1)+'" r="6" fill="#F97316" stroke="#2B1600" stroke-width="2.5"/>';
+  o+='<text x="'+pl+'" y="'+(H-6)+'">hace '+MAXPTS+' s</text><text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">ahora</text>';
+  $('#chart').innerHTML=o;
+}
+function row(cls,t,l,v){var li=document.createElement('li');if(cls)li.className=cls;[['t',t],['',l],['v',v]].forEach(function(p){var s=document.createElement('span');if(p[0])s.className=p[0];s.textContent=p[1];li.appendChild(s)});return li}
+function fill(ul,items,empty,fmt){ul.textContent='';if(!items.length){var li=document.createElement('li');li.className='empty';li.textContent=empty;ul.appendChild(li);return}items.forEach(function(it){ul.appendChild(fmt(it))})}
+function renderLists(){
+  fill($('#alerts'),alerts,'Sin avisos por ahora. Desactiva el rango automático y baja el límite superior para ver una alerta.',function(a){return row('alert',a.time,a.text,a.v+' lpm')});
+  fill($('#hist'),hist,'El historial se llena mientras corre la simulación.',function(h){return row('',h.time,h.act,h.v+' lpm')});
+}
+function renderStatus(v){var st=statusOf(v),el=$('#status'),w=st!=='ok'&&outCount<5;el.className='status'+(st==='ok'?'':(w?' wait':(st==='hi'?' hi':' lo')));el.textContent=st==='ok'?'Dentro de tu rango':(w?'Fuera de rango: lectura '+Math.max(1,outCount)+' de 5 (aún sin aviso)':(st==='hi'?'Aviso: 5 lecturas seguidas por encima del límite':'Aviso: 5 lecturas seguidas por debajo del límite'));return st}
+function show(v){
+  $('#bpmMain').textContent=v;$('#bpmHero').textContent=v;$('#heart').style.setProperty('--beat',(60/Math.max(40,v)).toFixed(2)+'s');
+  drawChart();$('#stMin').textContent=cnt?mn:'--';$('#stMax').textContent=cnt?mx:'--';$('#stAvg').textContent=cnt?Math.round(sum/cnt):'--';
+}
+function tick(){
+  bpm+=(ACT[act].t-bpm)*0.18+(Math.random()*4-2);bpm=Math.max(45,Math.min(190,bpm));
+  var v=Math.round(bpm);data.push(v);if(data.length>MAXPTS)data.shift();sum+=v;cnt++;mn=Math.min(mn,v);mx=Math.max(mx,v);tickN++;
+  var st0=statusOf(v);
+  if(st0==='ok'){if(alerted)say($('#monMsg'),'Tu frecuencia volvió a tu rango.','ok');outCount=0;outDir='';alerted=false}
+  else{if(st0!==outDir){outCount=0;alerted=false}outDir=st0;outCount++;
+    if(outCount===5&&!alerted){alerted=true;if($('#alertsOn').checked){var tx=st0==='hi'?'5 lecturas seguidas sobre tu límite superior ('+limits.max+')':'5 lecturas seguidas bajo tu límite inferior ('+limits.min+')';alerts.unshift({time:clock(),text:tx,v:v});if(alerts.length>20)alerts.pop();say($('#monMsg'),'Aviso: '+tx+'.','err');renderLists()}}}
+  var st=renderStatus(v);state=st;
+  if(tickN%5===0){hist.unshift({time:clock(),act:ACT[act].n,v:v});if(hist.length>20)hist.pop();renderLists()}
+  show(v);
+}
+var timer=null;function start(){if(!timer)timer=setInterval(tick,1000)}function stop(){clearInterval(timer);timer=null}
+$('#runBtn').addEventListener('click',function(){running=!running;this.textContent=running?'Pausar':'Reanudar';this.setAttribute('aria-pressed',String(!running));$('#heart').classList.toggle('paused',!running);if(running)start();else stop();say($('#monMsg'),running?'Simulación en marcha.':'Simulación en pausa.','')});
+$('#acts').addEventListener('change',function(e){if(e.target.name==='act'){act=e.target.value;updSug();if(auto)applySug(false);outCount=0;say($('#monMsg'),'Actividad simulada: '+ACT[act].n+'.','')}});
+var maxR=$('#maxR'),minR=$('#minR');maxR.value=limits.max;minR.value=limits.min;
+function limitsOut(){$('#maxO').textContent=limits.max+' lpm';$('#minO').textContent=limits.min+' lpm'}
+function refresh(){limitsOut();saveLimits();show(data[data.length-1]);renderStatus(data[data.length-1])}
+maxR.addEventListener('input',function(){var v=parseInt(maxR.value,10);if(v<=limits.min+20){v=limits.min+20;maxR.value=v;say($('#monMsg'),'El límite superior debe estar al menos 20 lpm por encima del inferior.','err')}limits.max=v;auto=false;$('#autoOn').checked=false;refresh()});
+minR.addEventListener('input',function(){var v=parseInt(minR.value,10);if(v>=limits.max-20){v=limits.max-20;minR.value=v;say($('#monMsg'),'El límite inferior debe estar al menos 20 lpm por debajo del superior.','err')}limits.min=v;auto=false;$('#autoOn').checked=false;refresh()});
+$('#alertsOn').addEventListener('change',function(){say($('#monMsg'),this.checked?'Alertas activadas.':'Alertas desactivadas: no se registrarán avisos nuevos.','')});
+$('#clrAlerts').addEventListener('click',function(){alerts=[];renderLists();say($('#monMsg'),'Alertas borradas.','')});
+$('#clrHist').addEventListener('click',function(){hist=[];renderLists();say($('#monMsg'),'Historial borrado.','')});
+function sug(){var m=220-age,u={rest:100,walk:0.7*m,run:0.85*m}[act];u=Math.max(90,Math.min(190,Math.round(u/5)*5));return [50,u]}
+function updSug(){var s=sug();$('#sugText').textContent='Rango sugerido para '+ACT[act].n.toLowerCase()+' a los '+age+' años (frecuencia máxima estimada 220 − edad = '+(220-age)+'): '+s[0]+' a '+s[1]+' lpm. Orientativo; no es un diagnóstico.'}
+function applySug(msg){var s=sug();limits.min=s[0];limits.max=s[1];minR.value=s[0];maxR.value=s[1];refresh();if(msg)say($('#monMsg'),'Rango sugerido aplicado: '+s[0]+' a '+s[1]+' lpm.','ok')}
+$('#sugBtn').addEventListener('click',function(){auto=true;$('#autoOn').checked=true;applySug(true)});
+$('#autoOn').addEventListener('change',function(){auto=this.checked;if(auto)applySug(true)});
+$('#ageIn').addEventListener('input',function(){var a=parseInt(this.value,10);if(a>=14&&a<=80){age=a;updSug();if(auto)applySug(false)}});
+state=statusOf(data[data.length-1]);limitsOut();renderStatus(data[data.length-1]);renderLists();show(data[data.length-1]);updSug();start();
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else if(running)start()});
+
+/* Pestañas */
+var steps=[
+{t:'Registras tus metas',x:'En XENTRA escribes lo que quieres lograr y lo organizas en tu lista del día.',b:'Meta',s:'Tu lista, tus reglas',c:false},
+{t:'Sumas puntos y constancia',x:'Cada meta cumplida suma puntos y mantiene tu constancia semanal, con un día de gracia.',b:'+10',s:'puntos por meta de ejemplo',c:false},
+{t:'HEALTH mide tu frecuencia',x:'Los sensores de la pulsera buscan registrar tus latidos y te avisan cuando pasan 5 lecturas seguidas fuera del rango sugerido para tu edad y actividad.',b:'♥ lpm',s:'Monitoreo y alertas',c:true},
+{t:'Tu pulsera se ilumina',x:'Al completar todas tus metas del día, GOAL BAND cambia de gris a dorado para que tu esfuerzo se vea. La conexión con la pulsera física es parte de la propuesta y aún no está implementada.',b:'Dorado',s:'Meta del día cumplida',c:true}];
+var tabs=Array.prototype.slice.call(document.querySelectorAll('.tab'));
+function selectTab(i,f){tabs.forEach(function(tb,k){tb.setAttribute('aria-selected',String(k===i));tb.tabIndex=k===i?0:-1});var s=steps[i];$('#panelTitle').textContent=s.t;$('#panelText').textContent=s.x;$('#panelBig').textContent=s.b;$('#panelSmall').textContent=s.s;$('#panelChip').hidden=!s.c;$('#panel').setAttribute('aria-labelledby','tab-'+i);if(f)tabs[i].focus()}
+tabs.forEach(function(tb,i){tb.addEventListener('click',function(){selectTab(i,false)});tb.addEventListener('keydown',function(e){var k=e.key,n=-1;if(k==='ArrowRight')n=(i+1)%tabs.length;else if(k==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(k==='Home')n=0;else if(k==='End')n=tabs.length-1;if(n>=0){e.preventDefault();selectTab(n,true)}})});
+selectTab(0,false);
+
+/* Preguntas */
+var qa=[
+['¿GOAL BAND es una app o una pulsera?','Es ambas cosas: la pulsera inteligente y XENTRA, la app donde organizas tus metas, además de HEALTH, que monitorea tu frecuencia cardíaca. Son un solo producto.'],
+['¿En qué se diferencia de otras apps de hábitos?','Los puntos, las rachas y los retos ya existen en muchas apps, así que no son el diferencial. GOAL BAND propone una señal física visible en la muñeca, recordatorios por vibración o sonido y una vista única de tus metas y señales; esa ventaja aún debe validarse con pruebas.'],
+['¿La pulsera puede comprobar que estudié?','No. Las metas automáticas, como pasos, actividad o sueño, podrían medirse con sensores; las manuales, como estudiar, las marcas tú y la pulsera no puede verificarlas.'],['¿Por qué una pulsera si todo funciona en el celular?','Todavía no está demostrado que la pulsera aporte algo. La idea es una señal visible y recordatorios en la muñeca. Activa el modo «solo app» para comparar y cuéntanos tu opinión.'],['¿Qué pasa si fallo un día?','Tienes un día de gracia por semana. Si lo agotas, tu constancia baja un día, pero no vuelve a cero.'],['¿Cómo evitan las falsas alarmas?','Se sugiere un rango según tu edad (220 menos la edad) y tu actividad, y el aviso solo salta tras 5 lecturas seguidas fuera de rango. Es orientativo, no un diagnóstico.'],
+['¿La pulsera ya cambia de color de verdad?','Todavía no. El cambio de gris a dorado es una simulación en pantalla para mostrar la propuesta; la conexión con una pulsera física aún no existe.'],
+['¿Esto es un dispositivo médico?','No. HEALTH busca ayudarte a observar tus indicadores físicos. No diagnostica enfermedades ni reemplaza la consulta con un profesional de salud.'],
+['¿Las mediciones son reales?','No. El monitor es una simulación para mostrar cómo se vería el panel y cómo actuarían las alertas.'],
+['¿Dónde se guardan mis metas y límites?','Solo en tu navegador, en este dispositivo. No se envían a ningún servidor y puedes reiniciar la demo cuando quieras.']];
+var faq=$('#faq');
+qa.forEach(function(it,i){
+  var w=document.createElement('div');w.className='q';var h=document.createElement('h3');h.style.fontSize='inherit';
+  var b=document.createElement('button');b.type='button';b.id='q-'+i;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','a-'+i);
+  var sp=document.createElement('span');sp.textContent=it[0];var pm=document.createElement('span');pm.className='pm';pm.setAttribute('aria-hidden','true');
+  pm.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2B1600" stroke-width="3.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>';
+  b.appendChild(sp);b.appendChild(pm);h.appendChild(b);
+  var a=document.createElement('div');a.className='a';a.id='a-'+i;a.setAttribute('role','region');a.setAttribute('aria-labelledby','q-'+i);a.hidden=true;a.textContent=it[1];
+  b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';faq.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-expanded','false')});faq.querySelectorAll('.a').forEach(function(x){x.hidden=true});if(!o){b.setAttribute('aria-expanded','true');a.hidden=false}});
+  w.appendChild(h);w.appendChild(a);faq.appendChild(w);
+});
+
+/* Opinión */
+var opText=$('#opText'),opMsg=$('#opMsg'),mine=$('#mine');
+opText.addEventListener('input',function(){$('#opCount').textContent=opText.value.length+' / 400'});
+$('#opForm').addEventListener('submit',function(e){
+  e.preventDefault();var v=opText.value.trim();
+  if(v.length<10){say(opMsg,'Cuéntanos un poco más: escribe al menos 10 caracteres.','err');opText.focus();return}
+  var li=document.createElement('li'),sm=document.createElement('small'),tx=document.createElement('span');
+  sm.textContent=($('#opName').value.trim()||'Anónimo')+' · '+$('#opKind').value;tx.textContent=v;li.appendChild(sm);li.appendChild(tx);mine.insertBefore(li,mine.firstChild);
+  while(mine.children.length>5)mine.removeChild(mine.lastChild);
+  opText.value='';$('#opCount').textContent='0 / 400';say(opMsg,'¡Gracias! Tu comentario quedó registrado en esta página.','ok');
+});
+
+/* Sección activa */
+if('IntersectionObserver' in window){
+  var links={};document.querySelectorAll('nav.main a.link').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){Object.keys(links).forEach(function(k){links[k].removeAttribute('aria-current')});var a=links[en.target.id];if(a)a.setAttribute('aria-current','true')}})},{rootMargin:'-40% 0px -55% 0px'});
+  Object.keys(links).forEach(function(k){var s=document.getElementById(k);if(s)io.observe(s)});
+}
+})();
+</script>
+</body>
+</html>
